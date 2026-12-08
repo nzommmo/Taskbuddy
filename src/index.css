@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f8f1e0;
+  --color-sand: #ede5d3;
+  --color-sand-deep: #e2d9c4;
+  --color-ink: #121212;
+  --color-ink-soft: #2a2a28;
+  --color-muted: #7a7466;
+  --color-line: #d8cfb9;
+  --color-sun: #f6d34d;
+  --color-sky: #b8c9f2;
+  --color-blush: #f5c3e0;
+  --color-mint: #bfe3c8;
+  --color-danger: #c2410c;
+
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* leave / unavailable days */
+.hatch {
+  background-image: repeating-linear-gradient(
+    45deg, transparent, transparent 5px, var(--color-line) 5px, var(--color-line) 6px
+  );
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-cream px-4 py-2 text-sm font-medium text-ink transition hover:bg-sand disabled:cursor-default disabled:opacity-50;
+  }
+  .btn-dark {
+    @apply border-ink bg-ink text-cream hover:bg-ink-soft;
+  }
+  .btn-danger {
+    @apply text-danger hover:bg-danger/10;
+  }
+  .icon-btn {
+    @apply grid size-10 cursor-pointer place-items-center rounded-full border border-line bg-cream text-ink transition hover:bg-sand;
+  }
+  .card {
+    @apply rounded-[1.25rem] bg-sand p-4;
+  }
+  .field {
+    @apply flex min-w-36 flex-1 flex-col gap-1 text-xs font-medium text-muted;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-cream px-3 py-2 text-sm text-ink outline-none transition focus:border-ink;
+  }
+  .chip {
+    @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+}
+
+/* printing the Review page as a PDF */
+@media print {
+  aside, nav, .no-print { display: none !important; }
+  body { background: #fff; }
+  .card { break-inside: avoid; }
+}
